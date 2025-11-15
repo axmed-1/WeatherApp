@@ -1,0 +1,62 @@
+﻿<Window x:Class="WeatherApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Погодное приложение" Height="400" Width="300"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Background="#FF1E2A38">
+        <StackPanel Margin="20" VerticalAlignment="Center">
+            <TextBlock x:Name="cityText" Text="Махачкала" 
+                      Foreground="White" FontSize="24" 
+                      HorizontalAlignment="Center" Margin="0,0,0,20"/>
+            <Canvas x:Name="weatherCanvas" Width="100" Height="100" 
+                   HorizontalAlignment="Center" Margin="0,0,0,20">
+                <Ellipse x:Name="sun" Width="40" Height="40" Fill="#FFFFD700"
+                        Canvas.Left="30" Canvas.Top="30" 
+                        Visibility="Visible"/>
+                <Path x:Name="cloud" Fill="#FFFFFFFF" 
+                     Canvas.Left="20" Canvas.Top="40"
+                     Visibility="Collapsed">
+                    <Path.Data>
+                        <PathGeometry>
+                            <PathFigure StartPoint="0,20">
+                                <ArcSegment Point="20,0" Size="10,10" SweepDirection="Clockwise"/>
+                                <ArcSegment Point="40,20" Size="10,10" SweepDirection="Clockwise"/>
+                                <ArcSegment Point="60,10" Size="10,10" SweepDirection="Clockwise"/>
+                                <ArcSegment Point="80,20" Size="10,10" SweepDirection="Clockwise"/>
+                                <LineSegment Point="80,40"/>
+                                <LineSegment Point="0,40"/>
+                            </PathFigure>
+                        </PathGeometry>
+                    </Path.Data>
+                </Path>
+                <Canvas x:Name="rainCanvas" Visibility="Collapsed">
+                    <Ellipse Width="4" Height="10" Fill="#FF87CEEB" 
+                            Canvas.Left="30" Canvas.Top="60"/>
+                    <Ellipse Width="4" Height="10" Fill="#FF87CEEB" 
+                            Canvas.Left="45" Canvas.Top="65"/>
+                    <Ellipse Width="4" Height="10" Fill="#FF87CEEB" 
+                            Canvas.Left="60" Canvas.Top="70"/>
+                </Canvas>
+            </Canvas>
+            <TextBlock x:Name="tempText" Text="+25°C" 
+                      Foreground="White" FontSize="32" 
+                      HorizontalAlignment="Center" Margin="0,0,0,10"/>
+            <TextBlock x:Name="descText" Text="Солнечно" 
+                      Foreground="#FF87CEEB" FontSize="16" 
+                      HorizontalAlignment="Center" Margin="0,0,0,20"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Content="☀️ Солнце" Click="Sunny_Click" 
+                       Margin="5" Padding="10,5" Background="#FF2A3F5E" 
+                       Foreground="White" BorderThickness="0"/>
+                <Button Content="☁️ Облачно" Click="Cloudy_Click" 
+                       Margin="5" Padding="10,5" Background="#FF2A3F5E" 
+                       Foreground="White" BorderThickness="0"/>
+                <Button Content="🌧️ Дождь" Click="Rainy_Click" 
+                       Margin="5" Padding="10,5" Background="#FF2A3F5E" 
+                       Foreground="White" BorderThickness="0"/>
+            </StackPanel>
+
+        </StackPanel>
+    </Grid>
+</Window>
